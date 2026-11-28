@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Moviola Pro
+GenericName=Editor de vídeo
+Comment=Editor de vídeo multipista
+Comment[ca]=Editor de vídeo multipista
+Exec=@EXEC@ %f
+Icon=moviola
+Terminal=false
+Categories=AudioVideo;Video;AudioVideoEditing;
+MimeType=application/x-moviola;
+StartupWMClass=Moviola

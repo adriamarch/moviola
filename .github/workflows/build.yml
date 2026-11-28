@@ -1,0 +1,70 @@
+name: Instal·ladors
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-22.04]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements-build.txt
+      - name: Proves
+        run: |
+          python tools/check_names.py
+          python -m unittest discover tests
+      - run: pyinstaller moviola_build.spec --noconfirm
+      - name: Versió
+        id: ver
+        shell: bash
+        run: echo "v=$(python -c "import re;print(re.search(r'VERSION\s*=\s*\"([^\"]+)\"',open('moviola_app/core/config.py',encoding='utf8').read()).group(1))")" >> "$GITHUB_OUTPUT"
+
+      # ---------- Windows: instal·lador .exe (Inno Setup) + versió portàtil
+      - name: Instal·lador de Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          choco install innosetup -y --no-progress
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=${{ steps.ver.outputs.v }}" installer\moviola.iss
+          Compress-Archive -Path dist\Moviola -DestinationPath release\Moviola-Portatil-Windows.zip
+
+      # ---------- macOS: .dmg amb fons en català
+      - name: Instal·lador de macOS
+        if: runner.os == 'macOS'
+        run: |
+          codesign --force --deep -s - dist/Moviola.app
+          brew install create-dmg
+          bash installer/mac/crea_dmg.sh
+
+      # ---------- Linux: paquet amb instal·lador en català
+      - name: Instal·lador de Linux
+        if: runner.os == 'Linux'
+        run: |
+          mkdir -p release/Moviola-Linux
+          cp -r dist/Moviola release/Moviola-Linux/
+          cp installer/linux/* installer/assets/moviola.png LICENSE release/Moviola-Linux/
+          tar czf release/Moviola-Linux.tar.gz -C release Moviola-Linux
+          rm -rf release/Moviola-Linux
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: moviola-${{ runner.os }}
+          path: release/*
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: artifacts, merge-multiple: true }
+      - uses: softprops/action-gh-release@v2
+        with: { files: artifacts/*, generate_release_notes: true }

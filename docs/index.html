@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moviola Pro — Editor de vídeo multipista, gratuït</title>
+<meta name="description" content="Moviola Pro és un editor de vídeo multipista gratuït i de codi obert, amb subtítols automàtics que funcionen al teu ordinador. Per a Windows, macOS i Linux.">
+<meta property="og:title" content="Moviola Pro — Editor de vídeo multipista">
+<meta property="og:description" content="Edita, retalla i subtitula els teus vídeos. Gratuït i de codi obert.">
+<meta name="theme-color" content="#0b0d11">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f9731a'/%3E%3Cpath d='M25 14v24l20-12z' fill='%23fff'/%3E%3Crect x='13' y='45' width='38' height='4' rx='2' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#0b0d11;--bg2:#111318;--card:#171a20;--line:#252932;--text:#eceef2;--muted:#9aa1ad;--acc:#ff7a1a;--acc2:#ffa04d;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.6 "Segoe UI Variable Text","Segoe UI","SF Pro Text",Inter,Cantarell,"DejaVu Sans",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+header{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.04em;text-decoration:none}
+.brand svg{width:34px;height:34px}
+.brand small{background:var(--acc);color:#1a0f06;font-size:11px;padding:2px 8px;border-radius:99px;letter-spacing:.06em}
+nav a{color:var(--muted);text-decoration:none;margin-left:22px;font-size:15px}
+nav a:hover{color:var(--text)}
+.hero{position:relative;text-align:center;padding:56px 0 30px}
+.hero::before{content:"";position:absolute;inset:-120px -10% auto;height:520px;background:radial-gradient(ellipse at 50% 30%,rgba(255,122,26,.28),transparent 62%);z-index:-1}
+h1{font-size:clamp(34px,6vw,60px);line-height:1.08;font-weight:800;letter-spacing:-.02em}
+h1 span{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:600px;margin:18px auto 0;color:var(--muted);font-size:clamp(16px,2.2vw,19px)}
+.cta{margin-top:30px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--acc),#f0571f);color:#1a0f06;font-weight:700;font-size:18px;padding:15px 28px;border-radius:14px;text-decoration:none;box-shadow:0 10px 34px rgba(255,122,26,.32);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(255,122,26,.45)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--acc2);outline-offset:3px}
+.sub{color:var(--muted);font-size:14px}
+.sub a{color:var(--acc2)}
+.mock{margin:46px auto 0;max-width:820px;background:var(--bg2);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.bar{display:flex;gap:7px;padding:12px 14px;background:#0e1014;border-bottom:1px solid var(--line)}
+.bar i{width:11px;height:11px;border-radius:50%;background:#2a2f39}
+.stage{height:230px;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#2a1a10,#101216 70%)}
+.stage b{width:74px;height:74px;border-radius:22px;background:linear-gradient(135deg,#f97316,#ef4444);display:grid;place-items:center;box-shadow:0 12px 40px rgba(249,115,22,.4)}
+.stage b::after{content:"";margin-left:6px;border-left:24px solid #fff;border-top:15px solid transparent;border-bottom:15px solid transparent}
+.tl{position:relative;padding:14px 14px 16px;display:grid;gap:6px;background:var(--bg2)}
+.tl div{height:15px;border-radius:5px;opacity:.9}
+.tl::after{content:"";position:absolute;left:34%;top:0;bottom:0;width:2px;background:#ff4d4d}
+section{padding:70px 0 10px}
+h2{font-size:clamp(26px,4vw,36px);letter-spacing:-.01em;text-align:center}
+.kick{text-align:center;color:var(--muted);margin:8px auto 34px;max-width:560px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card h3{font-size:17px;margin:10px 0 6px}
+.card p{color:var(--muted);font-size:15px}
+.ico{width:40px;height:40px;border-radius:12px;background:rgba(255,122,26,.15);display:grid;place-items:center;font-size:20px}
+.dl .card{display:flex;flex-direction:column;gap:6px}
+.dl .card.me{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+.dl h3{margin:0;font-size:20px}
+.dl .btn{margin-top:auto;font-size:16px;padding:12px 18px;justify-content:center}
+.dl .alt{font-size:14px;color:var(--acc2);text-align:center;margin-top:6px}
+.steps{counter-reset:s;display:grid;gap:14px;max-width:700px;margin:0 auto}
+.steps li{list-style:none;counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px 16px 62px;position:relative;color:var(--muted)}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;background:var(--acc);color:#1a0f06;font-weight:800;display:grid;place-items:center}
+.steps b{color:var(--text)}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;max-width:760px;margin:0 auto 12px}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--muted);margin-top:10px;font-size:15px}
+code{background:#0e1014;border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-size:.9em}
+footer{margin-top:80px;border-top:1px solid var(--line);padding:30px 0 50px;text-align:center;color:var(--muted);font-size:14px}
+footer a{color:var(--acc2)}
+@media(max-width:560px){nav a:not(.gh){display:none}.stage{height:160px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="brand" href="#"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#f9731a"/><path d="M25 14v24l20-12z" fill="#fff"/><rect x="13" y="45" width="38" height="4" rx="2" fill="#fff"/></svg>MOVIOLA <small>PRO</small></a>
+  <nav><a href="#funcions">Funcions</a><a href="#descarregues">Descàrregues</a><a href="#preguntes">Preguntes</a><a class="gh" href="#" data-repo>GitHub</a></nav>
+</header>
+
+<main>
+<div class="hero">
+  <h1>Edita els teus vídeos<br><span>sense complicacions</span></h1>
+  <p class="lead">Un editor multipista gratuït i de codi obert, amb subtítols automàtics que funcionen al teu ordinador. Sense comptes ni marques d’aigua.</p>
+  <div class="cta">
+    <a class="btn" id="main-dl" href="#descarregues">Baixa Moviola Pro</a>
+    <span class="sub"><span id="main-sub">Gratuït · per a Windows, macOS i Linux</span><span id="ver"></span></span>
+  </div>
+  <div class="mock" aria-hidden="true">
+    <div class="bar"><i></i><i></i><i></i></div>
+    <div class="stage"><b></b></div>
+    <div class="tl" id="tl"></div>
+  </div>
+</div>
+
+<section id="funcions">
+  <h2>Tot el que cal per editar</h2>
+  <p class="kick">Pensat per anar de pressa: obre els vídeos, talla, afegeix text i exporta.</p>
+  <div class="grid">
+    <div class="card"><div class="ico">🎞️</div><h3>Línia de temps multipista</h3><p>Tres pistes de vídeo i tres d’àudio per superposar clips, fotos, música i veus.</p></div>
+    <div class="card"><div class="ico">✂️</div><h3>Retalls i divisions</h3><p>Talla, mou, enganxa i desfés fins a 100 canvis. Marcadors i imant per quadrar-ho tot.</p></div>
+    <div class="card"><div class="ico">✨</div><h3>Efectes i textos</h3><p>Fosa, animacions d’entrada i sortida, estils de text, tipografies pròpies i marca d’aigua.</p></div>
+    <div class="card"><div class="ico">💬</div><h3>Subtítols automàtics</h3><p>Reconeixement de veu amb Whisper, directament al teu ordinador. Exporta en .srt o .vtt.</p></div>
+    <div class="card"><div class="ico">🚀</div><h3>Exportació flexible</h3><p>Tria resolució, fotogrames per segon i qualitat. L’exportació es fa amb FFmpeg.</p></div>
+    <div class="card"><div class="ico">🛟</div><h3>Còpia de recuperació</h3><p>Es desa sola cada minut. Si alguna cosa falla, recuperes el projecte en obrir.</p></div>
+  </div>
+</section>
+
+<section id="descarregues" class="dl">
+  <h2>Descarrega Moviola Pro</h2>
+  <p class="kick">Gratuït. Tria el teu sistema.</p>
+  <div class="grid">
+    <div class="card" data-os="win"><div class="ico">🪟</div><h3>Windows</h3><p>Windows 10 o posterior · 64 bits</p>
+      <a class="btn" data-dl="win" href="#">Baixa l’instal·lador</a><a class="alt" data-dl="winzip" href="#">o la versió portàtil (.zip)</a></div>
+    <div class="card" data-os="mac"><div class="ico">🍎</div><h3>macOS</h3><p>Mac amb Apple Silicon (M1 o posterior)</p>
+      <a class="btn" data-dl="mac" href="#">Baixa el .dmg</a></div>
+    <div class="card" data-os="linux"><div class="ico">🐧</div><h3>Linux</h3><p>Ubuntu 22.04 o equivalent · 64 bits</p>
+      <a class="btn" data-dl="linux" href="#">Baixa el paquet</a></div>
+  </div>
+</section>
+
+<section>
+  <h2>Instal·lar-lo és fàcil</h2>
+  <p class="kick">L’instal·lador és en català i no cal ser administrador.</p>
+  <ol class="steps">
+    <li><b>Windows:</b> fes doble clic a l’instal·lador i segueix l’assistent.</li>
+    <li><b>macOS:</b> obre el .dmg i arrossega Moviola a la carpeta Aplicacions.</li>
+    <li><b>Linux:</b> descomprimeix el paquet i executa <code>./installa.sh</code> al terminal.</li>
+  </ol>
+</section>
+
+<section id="preguntes">
+  <h2>Preguntes freqüents</h2>
+  <p class="kick"></p>
+  <details><summary>Windows m’avisa que és una aplicació no reconeguda</summary><p>És normal: l’instal·lador encara no està signat digitalment. Prem <b>Més informació</b> i després <b>Executa igualment</b>.</p></details>
+  <details><summary>Al Mac diu que no es pot obrir o que està malmès</summary><p>La primera vegada, fes clic dret sobre Moviola i tria <b>Obre</b>. Si encara no s’obre, escriu al Terminal: <code>xattr -cr /Applications/Moviola.app</code></p></details>
+  <details><summary>Els meus vídeos s’envien a algun lloc?</summary><p>No. Tot, també els subtítols automàtics, es processa al teu ordinador. Només es descarrega el model de reconeixement de veu la primera vegada que generes subtítols, i cal connexió a internet per fer-ho.</p></details>
+  <details><summary>És realment gratuït?</summary><p>Sí. Moviola Pro és de codi obert amb llicència MIT: pots usar-lo, copiar-lo i modificar-lo lliurement.</p></details>
+  <details><summary>He trobat un error o tinc una idea</summary><p>Explica’ns-ho a la pàgina de GitHub, a l’apartat <a href="#" data-repo-issues style="color:var(--acc2)">Issues</a>.</p></details>
+</section>
+</main>
+
+<footer>
+  <p>Moviola Pro · Llicència MIT · <a href="#" data-repo>Codi font a GitHub</a></p>
+  <p style="margin-top:6px">Fet amb Qt, FFmpeg i faster-whisper.</p>
+</footer>
+</div>
+
+<script>
+// ▼ CANVIA AIXÒ pel teu usuari i el nom del repositori de GitHub
+const REPO = "adriamarch/moviola";
+
+const base = "https://github.com/" + REPO + "/releases/latest/download/";
+const FILES = {
+  win: "Moviola-Installador-Windows.exe",
+  winzip: "Moviola-Portatil-Windows.zip",
+  mac: "Moviola-Installador-macOS.dmg",
+  linux: "Moviola-Linux.tar.gz"
+};
+const NAMES = { win: "Windows", mac: "macOS", linux: "Linux" };
+
+document.querySelectorAll("[data-dl]").forEach(a => { a.href = base + FILES[a.dataset.dl]; });
+document.querySelectorAll("[data-repo]").forEach(a => { a.href = "https://github.com/" + REPO; });
+document.querySelectorAll("[data-repo-issues]").forEach(a => { a.href = "https://github.com/" + REPO + "/issues"; });
+
+const ua = navigator.userAgent;
+const os = /Windows/.test(ua) ? "win"
+  : (/Mac/.test(ua) && !/iPhone|iPad/.test(ua)) ? "mac"
+  : (/Linux|X11/.test(ua) && !/Android/.test(ua)) ? "linux" : null;
+if (os) {
+  const main = document.getElementById("main-dl");
+  main.href = base + FILES[os];
+  main.textContent = "Baixa per a " + NAMES[os];
+  document.getElementById("main-sub").textContent = "Gratuït · també disponible per a " + Object.keys(NAMES).filter(k => k !== os).map(k => NAMES[k]).join(" i ");
+  document.querySelector('[data-os="' + os + '"]').classList.add("me");
+}
+
+fetch("https://api.github.com/repos/" + REPO + "/releases/latest")
+  .then(r => r.ok ? r.json() : null)
+  .then(j => { if (j && j.tag_name) document.getElementById("ver").textContent = " · versió " + j.tag_name.replace(/^v/, ""); })
+  .catch(() => {});
+
+// línia de temps decorativa
+const cols = ["#8b7cf6", "#6c7ef4", "#4c9aff", "#2dd4a7", "#22c3b5", "#4ade80"];
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const tl = document.getElementById("tl");
+cols.forEach((c, i) => {
+  const row = document.createElement("div");
+  let x = 0, g = [];
+  while (x < 100) {
+    const w = 10 + rnd() * 26, gap = 1 + rnd() * 5;
+    if (rnd() > .2) g.push(c + " " + x + "% " + Math.min(100, x + w) + "%");
+    else g.push("transparent " + x + "% " + Math.min(100, x + w) + "%");
+    x += w + gap;
+    g.push("transparent " + Math.min(100, x - gap) + "% " + Math.min(100, x) + "%");
+  }
+  row.style.background = "linear-gradient(90deg," + g.join(",") + ")";
+  tl.appendChild(row);
+});
+</script>
+</body>
+</html>

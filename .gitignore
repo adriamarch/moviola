@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+build/
+dist/
+release/
+build_log.txt
+Moviola.exe
+*.moviola
+.DS_Store
