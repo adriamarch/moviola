@@ -612,7 +612,7 @@ document.addEventListener("click", e => {
 // ---------- aplica els fitxers de la versió publicada als botons
 const mb = n => (n / 1048576 >= 10 ? Math.round(n / 1048576) : (n / 1048576).toFixed(1).replace(".", ",")) + " MB";
 let assets = {};
-const href = k => (assets[FILES[k]] && assets[FILES[k]].url) || "https://github.com/" + REPO + "/releases/latest";
+const href = k => (assets[FILES[k]] && assets[FILES[k]].url) || BASE + FILES[k];
 
 function setOff(a, off) {
   a.classList.toggle("off", off);
