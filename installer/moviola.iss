@@ -1,4 +1,4 @@
-; Instal·lador de Moviola Pro per a Windows (Inno Setup 6.5 o posterior) — tot en català.
+; Instal·lador de Moviola Pro per a Windows (Inno Setup 6.4 o posterior) — tot en català.
 ; Compilar:  ISCC.exe /DAppVersion=7.5 installer\moviola.iss     (cal haver executat abans: pyinstaller moviola.spec)
 
 #ifndef AppVersion
@@ -26,7 +26,7 @@ OutputBaseFilename=Moviola-Installador-Windows
 SetupIconFile=assets\moviola.ico
 UninstallDisplayIcon={app}\{#AppExe}
 UninstallDisplayName={#AppName}
-WizardStyle=modern dark
+WizardStyle=modern
 WizardImageFile=assets\wizard_164x302.png,assets\wizard_246x453.png,assets\wizard_328x604.png
 WizardSmallImageFile=assets\wizard_small_55.png,assets\wizard_small_83.png,assets\wizard_small_110.png
 Compression=lzma2/ultra64

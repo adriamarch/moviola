@@ -4,8 +4,27 @@ on:
     tags: ["v*"]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
+  # 1) Crea la release (una sola vegada) abans que cap sistema pugi res.
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Crea la release si no existeix
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 \
+            || gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --title "$TAG" --generate-notes
+
+  # 2) Cada sistema compila i puja els seus fitxers ell sol: si Windows falla, macOS i Linux continuen.
   build:
+    needs: release
+    if: ${{ !cancelled() && (needs.release.result == 'success' || needs.release.result == 'skipped') }}
     strategy:
       fail-fast: false
       matrix:
@@ -24,18 +43,20 @@ jobs:
       - name: Versió
         id: ver
         shell: bash
-        run: echo "v=$(python -c "import re;print(re.search(r'VERSION\s*=\s*\"([^\"]+)\"',open('moviola_app/core/config.py',encoding='utf8').read()).group(1))")" >> "$GITHUB_OUTPUT"
+        run: echo "v=$(python tools/versio.py)" >> "$GITHUB_OUTPUT"
 
       # ---------- Windows: instal·lador .exe (Inno Setup) + versió portàtil
       - name: Instal·lador de Windows
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          choco install innosetup -y --no-progress
           New-Item -ItemType Directory -Force -Path release | Out-Null
-          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=${{ steps.ver.outputs.v }}" installer\moviola.iss
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress }
+          & $iscc "/DAppVersion=${{ steps.ver.outputs.v }}" installer\moviola.iss
           if ($LASTEXITCODE -ne 0) { throw "ISCC ha fallat (codi $LASTEXITCODE)" }
           Compress-Archive -Path dist\Moviola -DestinationPath release\Moviola-Portatil-Windows.zip
+          Get-ChildItem release | Format-Table Name, Length
 
       # ---------- macOS: .dmg amb fons en català
       - name: Instal·lador de macOS
@@ -59,14 +80,13 @@ jobs:
         with:
           name: moviola-${{ runner.os }}
           path: release/*
+          if-no-files-found: error
 
-  release:
-    if: ${{ always() && startsWith(github.ref, 'refs/tags/v') && needs.build.result != 'cancelled' }}
-    needs: build
-    runs-on: ubuntu-latest
-    permissions: { contents: write }
-    steps:
-      - uses: actions/download-artifact@v4
-        with: { path: artifacts, merge-multiple: true }
-      - uses: softprops/action-gh-release@v2
-        with: { files: artifacts/*, generate_release_notes: true }
+      # ---------- puja els fitxers d'aquest sistema a la release (només amb etiqueta)
+      - name: Puja a la release
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: gh release upload "$TAG" release/* --repo "$GITHUB_REPOSITORY" --clobber

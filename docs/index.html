@@ -691,7 +691,7 @@ function showRelease(rel) {
 function getRelease() {
   try {
     const c = JSON.parse(sessionStorage.getItem("mv-rel") || "null");
-    if (c && Date.now() - c.t < 36e5) return Promise.resolve(c.r);
+    if (c && Date.now() - c.t < 12e4) return Promise.resolve(c.r);
   } catch (e) {}
   return fetch(API, { headers: { Accept: "application/vnd.github+json" } })
     .then(r => { if (r.status === 404) return { none: true }; if (!r.ok) throw new Error(r.status); return r.json(); })
