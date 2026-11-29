@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Moviola Pro — Editor de vídeo multipista 100 % en català, gratuït</title>
+<title>Moviola Pro — Editor de vídeo multipista gratuït en català</title>
 <meta name="description" content="Moviola Pro és l’editor de vídeo multipista fet en català: aplicació, menús, ajuda i instal·ladors en català. Gratuït, de codi obert i amb subtítols automàtics al teu ordinador. Per a Windows, macOS i Linux.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ca_ES">
@@ -235,6 +235,26 @@ footer a{margin:0}
 .fabout{color:var(--muted);font-size:14.5px;margin-top:12px;max-width:290px}
 .fbase{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:34px;padding:18px 22px 40px;border-top:1px solid var(--line);font-size:13px}
 @media(max-width:720px){.two{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}.spec div{border-left:0;border-top:1px solid var(--line)}.spec div:first-child{border-top:0}}
+
+.catbadge{background:none;border-color:var(--line);color:var(--muted);font-weight:500}
+/* animacions */
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+@keyframes shine{to{background-position:200% 0}}
+@keyframes glow{from{opacity:.55}to{opacity:1}}
+@keyframes grow{from{transform:scaleX(0);opacity:0}}
+@keyframes ring{0%{box-shadow:0 1px 0 rgba(255,255,255,.28) inset,0 8px 24px rgba(255,122,26,.2),0 0 0 0 rgba(255,122,26,.45)}70%,100%{box-shadow:0 1px 0 rgba(255,255,255,.28) inset,0 8px 24px rgba(255,122,26,.2),0 0 0 16px rgba(255,122,26,0)}}
+.hero>*{animation:up .8s cubic-bezier(.2,.7,.2,1) both}
+.hero::before{animation:glow 7s ease-in-out infinite alternate}
+h1 span{background:linear-gradient(90deg,var(--acc),var(--acc2),var(--acc));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;animation:shine 7s linear infinite}
+#main-dl:not(.off){animation:ring 2.8s 1.6s infinite}
+.clip{transform-origin:left;animation:grow .9s cubic-bezier(.2,.7,.2,1) both}
+.panel{animation:fade .4s ease}
+details.q[open] p{animation:fade .3s ease}
+.js .rv:not(.in){opacity:0}
+.rv.in{animation:up .75s cubic-bezier(.2,.7,.2,1) both}
+.btn:active{transform:translateY(0) scale(.98)}
+@media(prefers-reduced-motion:reduce){.hero>*,.hero::before,h1 span,#main-dl,.clip,.panel,details.q p,.rv.in{animation:none!important}.js .rv:not(.in){opacity:1}}
 @media(max-width:820px){.panel{grid-template-columns:1fr}.app{grid-template-columns:1fr}.pool{display:none}}
 @media(max-width:620px){nav a:not(.hbtn){display:none}.tab{padding:9px 14px;font-size:15px}.stage{min-height:150px}section{padding-top:64px}}
 @media(prefers-reduced-motion:reduce){
@@ -274,8 +294,7 @@ footer a{margin:0}
 <div class="hero">
   <span class="eyebrow"><i></i><span id="badge">Gratuït i de codi obert</span></span>
   <h1>Edita els teus vídeos<br><span>sense complicacions</span></h1>
-  <p class="lead">L’editor de vídeo multipista fet <b style="color:var(--text)">íntegrament en català</b>: aplicació, menús, ajuda i instal·ladors. Amb subtítols automàtics que funcionen al teu ordinador, sense comptes i sense marques d’aigua.</p>
-  <a class="catpill" href="#catala"><svg class="sen" aria-hidden="true"><use href="#cat"/></svg><span>100 % en català <span>· aplicació, ajuda i instal·ladors</span></span></a>
+  <p class="lead">Un editor de vídeo multipista en català, amb subtítols automàtics que funcionen al teu ordinador. Sense comptes i sense marques d’aigua.</p>
 
   <div class="cta" id="cta">
     <div class="cta-row">
@@ -291,7 +310,7 @@ footer a{margin:0}
   </div>
 
   <ul class="chips">
-    <li>Tot en català</li><li>Sense comptes</li><li>Sense marques d’aigua</li><li>Els vídeos no surten del teu ordinador</li><li>Llicència MIT</li>
+    <li>Sense comptes</li><li>Sense marques d’aigua</li><li>Els vídeos no surten del teu ordinador</li><li>Llicència MIT</li>
   </ul>
 
   <div class="mock" aria-hidden="true">
@@ -327,16 +346,10 @@ footer a{margin:0}
   </div>
 </section>
 
-<section id="catala" class="cat">
-  <h2><svg class="sen" aria-hidden="true"><use href="#cat"/></svg>Fet en català, de dalt a baix</h2>
-  <p class="kick">Moviola Pro no és una traducció a mig fer: està pensat des del principi per a qui edita en català.</p>
+<section id="catala" style="padding-top:60px">
+  <h2 style="font-size:clamp(22px,3vw,28px)">Instal·ladors en català</h2>
+  <p class="kick">Assistents, menús i ajuda pensats per a qui edita en català.</p>
   <div class="catgrid">
-    <ul class="catlist">
-      <li><svg class="sen" aria-hidden="true"><use href="#cat"/></svg><div><b>L’aplicació, en català</b><p>Menús, diàlegs, missatges i dreceres de teclat. Tot el que veus, en la teva llengua.</p></div></li>
-      <li><svg class="sen" aria-hidden="true"><use href="#cat"/></svg><div><b>Instal·ladors en català</b><p>L’assistent de Windows, el disc de macOS i l’instal·lador de Linux et parlen en català des del primer clic.</p></div></li>
-      <li><svg class="sen" aria-hidden="true"><use href="#cat"/></svg><div><b>Subtítols en català</b><p>Genera subtítols automàtics en català, o en castellà, anglès, francès, alemany i més idiomes. Els tries tu.</p></div></li>
-      <li><svg class="sen" aria-hidden="true"><use href="#cat"/></svg><div><b>I aquesta web també</b><p>Guies d’instal·lació, preguntes freqüents i ajuda, en català.</p></div></li>
-    </ul>
     <div class="shots" aria-label="Captures dels instal·ladors en català">
       <figure class="shot win">
         <div class="frame"><b>Instal·lació de Moviola Pro</b>
@@ -497,7 +510,7 @@ footer a{margin:0}
 
 <div class="final">
   <h2>A punt per editar?</h2>
-  <p>Baixa Moviola Pro, l’editor de vídeo en català, i fes el teu primer vídeo avui mateix.</p>
+  <p>Baixa Moviola Pro i fes el teu primer vídeo avui mateix.</p>
   <a class="btn" href="#descarregues" id="final-dl">Baixa Moviola Pro</a>
 </div>
 </main>
@@ -732,7 +745,7 @@ rows.forEach((r, i) => {
     const w = Math.min(9 + rnd() * 24, 100 - x), gap = 1.2 + rnd() * 4;
     if (rnd() > .24) {
       const c = document.createElement("i"); c.className = "clip";
-      c.style.left = x + "%"; c.style.width = w + "%"; c.style.background = r[1];
+      c.style.left = x + "%"; c.style.width = w + "%"; c.style.background = r[1]; c.style.animationDelay = (.5 + i * .1 + rnd() * .35) + "s";
       if (i > 2) for (let n = Math.round(w * 1.5); n > 0; n--) { const b = document.createElement("b"); b.style.height = (22 + rnd() * 70) + "%"; c.appendChild(b); }
       lane.appendChild(c);
     }
@@ -740,6 +753,19 @@ rows.forEach((r, i) => {
   }
   row.appendChild(lab); row.appendChild(lane); tl.insertBefore(row, ph);
 });
+
+// ---------- animacions d'entrada
+$$(".hero>*").forEach((e, i) => { e.style.animationDelay = i * .08 + "s"; });
+if (!reduce && "IntersectionObserver" in window) {
+  const io = new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+  }), { threshold: .12, rootMargin: "0px 0px -6% 0px" });
+  $$(".lbl,section h2,.kick,.card,.shot,.trust .ti,details.q,.final,.dlcard,.how,.tabs,.two .card").forEach((e, i) => {
+    e.classList.add("rv");
+    e.style.animationDelay = (i % 4) * 70 + "ms";
+    io.observe(e);
+  });
+}
 </script>
 </body>
 </html>
